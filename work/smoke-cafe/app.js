@@ -444,11 +444,15 @@
     var h1Chars = splitHeadline(h1);
     var RED = getComputedStyle(html).getPropertyValue('--red-d').trim() || '#A82126';
     var BLACK = getComputedStyle(html).getPropertyValue('--black').trim() || '#150F0C';
+    var cutImg = cut.querySelector('img');
     function A() {
       var W = hero.offsetWidth, H = hero.offsetHeight;
       var w = cut.offsetWidth, h = cut.offsetHeight;
       var s = Math.min(1.05, (.62 * H) / h, (.9 * W) / w);
-      return { x: .5 * W - (cut.offsetLeft + w / 2), y: .54 * H - (cut.offsetTop + h / 2), scale: s };
+      var dx = cutImg ? cutImg.offsetLeft + cutImg.offsetWidth / 2 - w / 2 : 0;
+      var dy = cutImg ? cutImg.offsetTop + cutImg.offsetHeight / 2 - h / 2 : 0;
+      return { x: .5 * W - (cut.offsetLeft + w / 2 + s * dx),
+               y: .54 * H - (cut.offsetTop + h / 2 + s * dy), scale: s };
     }
     
     function B() {
