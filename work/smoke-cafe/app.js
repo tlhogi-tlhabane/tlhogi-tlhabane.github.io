@@ -439,6 +439,10 @@
     var sticker = hero.querySelector('.hero__sticker');
     var blob = hero.querySelector('.hero__blob');
     var titleChars = splitHeadline(hero.querySelector('.hvx__title'));
+    titleChars.forEach(function (c, i) {
+      var prev = titleChars[i - 1];
+      if (c.textContent.trim() && (!prev || !prev.textContent.trim())) c.classList.add('hvx__cap');
+    });
     slotFlame(hero, titleChars);
     var lines = [].map.call(hero.querySelectorAll('[data-hvx-line]'), wrapLine);
     var h1Chars = splitHeadline(h1);

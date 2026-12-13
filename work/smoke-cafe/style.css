@@ -680,9 +680,12 @@ html.is-sheet .bar__go{opacity:0; pointer-events:none; transition:opacity 200ms 
 .hvx__a{position:absolute; inset:0; z-index:3; pointer-events:none;
   flex-direction:column; align-items:center; justify-content:center; text-align:center; padding-bottom:4vh}
 .js:not(.hvx-off) .hvx__a{display:flex}
-.hvx__title{font-size:min(14.5vw, 21svh); line-height:.86; color:#fff; margin:.08em 0 .1em;
-  letter-spacing:-.02em; text-transform:uppercase; white-space:nowrap;
-  font-variation-settings:"wdth" 62,"wght" 400; text-shadow:0 6px 40px rgba(21,15,12,.28)}
+.hvx__title{font-family:Montserrat, "Archivo", system-ui, sans-serif; font-weight:500;
+  font-size:min(11.5vw, 19svh); line-height:.86; color:#fff; margin:.08em 0 .1em;
+  letter-spacing:-.01em; text-transform:none; white-space:nowrap;
+  font-variation-settings:normal; text-shadow:0 6px 40px rgba(21,15,12,.28)}
+.hvx .hvx__title .hc{vertical-align:baseline}
+.hvx .hvx__title .hvx__cap{font-weight:800; font-size:1.55em}
 .hvx__pre,.hvx__post{font-size:12px; font-weight:700; letter-spacing:.26em; text-transform:uppercase; color:#fff;
   text-shadow:0 1px 12px rgba(21,15,12,.55)}
 
