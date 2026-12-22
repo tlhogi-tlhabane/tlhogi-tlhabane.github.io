@@ -7,8 +7,9 @@
 <meta name="description" content="Chocolate chip cookies, banana bread, fudgy brownies and glazed donuts, baked fresh in Potchefstroom with real butter and real chocolate. Order a treat box on WhatsApp.">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=9">
+<link rel="stylesheet" href="css/style.css?v=15">
 <script>document.documentElement.classList.add('js')</script>
+<style id="no-select">html{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text}</style>
 </head>
 <body>
 
@@ -17,22 +18,20 @@
 <header class="top">
   <p class="offer">A free cookie with your first box</p>
   <nav class="nav" aria-label="Primary">
-    <a class="nav__icon" href="https://wa.me/27XXXXXXXXX?text=Hi%20Koekie%20Club%2C%20I%27d%20like%20to%20order%20a%20treat%20box" target="_blank" rel="noopener" aria-label="Order on WhatsApp">
+    <a class="nav__icon" href="order.html" aria-label="Order your box">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
     </a>
     <ul class="nav__l">
-      <li><a href="#about">About</a></li>
-      <li><a href="#bakes">Our bakes</a></li>
-      <li><a href="#box">Treat box</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="about.html">About</a></li>
     </ul>
-    <a class="logo" href="#main" aria-label="Koekie Club, home">
+    <a class="logo" href="index.html" aria-label="Koekie Club, home" aria-current="page">
       <span class="logo__a">Koekie <small>Potch</small></span>
       <span class="logo__b"><span class="logo__amp" aria-hidden="true">*</span> Club</span>
     </a>
     <ul class="nav__r">
-      <li><a href="#promise">Promise</a></li>
-      <li><a href="#visit">Visit us</a></li>
-      <li><a href="#box">Order</a></li>
+      <li><a href="visit.html">Find us</a></li>
+      <li><a href="order.html">Order</a></li>
     </ul>
     <button class="nav__icon nav__menu" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open menu">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h14"/></svg>
@@ -42,18 +41,18 @@
 
 <div class="sheet" id="sheet" hidden>
   <ul>
-    <li><a href="#about">About</a></li>
-    <li><a href="#bakes">Our bakes</a></li>
-    <li><a href="#box">Treat box</a></li>
-    <li><a href="#promise">Promise</a></li>
-    <li><a href="#visit">Visit us</a></li>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="order.html">Order</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="visit.html">Find us</a></li>
   </ul>
-  <a class="btn" href="https://wa.me/27XXXXXXXXX?text=Hi%20Koekie%20Club%2C%20I%27d%20like%20to%20order%20a%20treat%20box" target="_blank" rel="noopener">Order your box today <i aria-hidden="true">&#8599;</i></a>
+  <a class="btn" href="order.html">Order your box today <i aria-hidden="true">&#8599;</i></a>
 </div>
 
 <main id="main">
 
-<section class="hero" id="about" data-bake="cookies">
+<section class="hero" data-bake="cookies">
   <div class="hero__panel">
     <div class="hero__copy">
       <h1 class="h1"><span class="ln"><span>Sweet tooth?</span></span><span class="ln"><span>Sorted.</span></span></h1>
@@ -106,7 +105,8 @@
       <li><span>Fudgy brownies, box of 6</span><i></i><b>R95</b></li>
       <li><span>Glazed donuts, box of 6</span><i></i><b>R110</b></li>
     </ul>
-    <a class="btn rv" href="https://wa.me/27XXXXXXXXX?text=Hi%20Koekie%20Club%2C%20I%27d%20like%20to%20order%20a%20treat%20box" target="_blank" rel="noopener">Order your box today <i aria-hidden="true">&#8599;</i></a>
+    <p class="more rv"><a href="menu.html">What goes into each bake</a></p>
+    <a class="btn rv" href="order.html">Order your box today <i aria-hidden="true">&#8599;</i></a>
   </div>
 </section>
 
@@ -118,7 +118,7 @@
     <li class="rv"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c3 4 5 7 5 10a5 5 0 0 1-10 0c0-3 2-6 5-10ZM5 5l14 14"/></svg></span><p><b>Real butter:</b> never margarine, never an oil blend.</p></li>
     <li class="rv"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14c0 9-5 14-14 14ZM5 19l8-8"/></svg></span><p><b>Freshness guaranteed:</b> baked the morning you collect.</p></li>
   </ul>
-  <a class="pill rv" href="#visit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>See how we bake our brownies</a>
+  <a class="pill rv" href="about.html#bake-day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>See how a bake day goes</a>
   </div>
 </section>
 
@@ -131,7 +131,7 @@
     <div class="board"><img class="board__cake" src="img/donut-board.webp" alt="A chocolate-glazed donut with chocolate sprinkles and a bite taken out, crumbs beside it" width="900" height="900" loading="lazy"></div>
     <span class="stamp stamp--love" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="c4" d="M50 50m-36 0a36 36 0 1 1 72 0a36 36 0 1 1-72 0"/></defs><text class="sm"><textPath href="#c4" textLength="224" lengthAdjust="spacing">MADE WITH LOVE &#183; BAKED FOR YOU &#183; </textPath></text><path class="stamp__ico--fill" d="M50 62c-12-8-16-13-16-18a7 7 0 0 1 16-3a7 7 0 0 1 16 3c0 5-4 10-16 18Z"/></svg></span>
     <span class="stamp stamp--smile" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M38 44l6-3-6-3M62 44l-6-3 6-3M38 55c6 10 18 10 24 0Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg></span>
-    <a class="btn btn--card" href="https://wa.me/27XXXXXXXXX?text=Hi%20Koekie%20Club%2C%20I%27d%20like%20to%20order%20a%20treat%20box" target="_blank" rel="noopener">Order your box today <i aria-hidden="true">&#8599;</i></a>
+    <a class="btn btn--card" href="order.html">Order your box today <i aria-hidden="true">&#8599;</i></a>
   </div>
 </section>
 
@@ -141,8 +141,14 @@
   <div class="checker" aria-hidden="true"></div>
   <div class="foot__in">
     <p class="foot__logo">Koekie <span>*</span> Club</p>
+    <ul class="foot__nav">
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="order.html">Order</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="visit.html">Find us</a></li>
+    </ul>
     <p>14 Lombard Street, Potchefstroom &middot; Tue to Sat, 7am to 2pm &middot; Order on WhatsApp by 8pm for next-day collection</p>
-    <p class="foot__small">A concept by Arkline. Photos from Pexels and Pinterest.</p>
+    <p class="foot__small">A concept by TLHOGI, not a real bakery. Photos from Pexels and Pinterest.</p>
   </div>
   <p class="foot__big" aria-hidden="true">Koekie Club</p>
 </footer>
@@ -150,6 +156,6 @@
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
-<script src="js/main.js?v=4"></script>
+<script src="js/main.js?v=6"></script>
 </body>
 </html>

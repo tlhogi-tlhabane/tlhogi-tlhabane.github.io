@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order your box | Koekie Club, Potchefstroom</title>
+<meta name="description" content="Build your treat box: cookies, banana bread, brownies and donuts. Pick a collection day and WhatsApp opens with your order typed in.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=15">
+<script>document.documentElement.classList.add('js')</script>
+<style id="no-select">html{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text}</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <p class="offer">A free cookie with your first box</p>
+  <nav class="nav" aria-label="Primary">
+    <a class="nav__icon" href="order.html" aria-label="Order your box">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+    </a>
+    <ul class="nav__l">
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <a class="logo" href="index.html" aria-label="Koekie Club, home">
+      <span class="logo__a">Koekie <small>Potch</small></span>
+      <span class="logo__b"><span class="logo__amp" aria-hidden="true">*</span> Club</span>
+    </a>
+    <ul class="nav__r">
+      <li><a href="visit.html">Find us</a></li>
+      <li><a href="order.html" aria-current="page">Order</a></li>
+    </ul>
+    <button class="nav__icon nav__menu" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h14"/></svg>
+    </button>
+  </nav>
+</header>
+
+<div class="sheet" id="sheet" hidden>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="order.html" aria-current="page">Order</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="visit.html">Find us</a></li>
+  </ul>
+  <a class="btn" href="order.html">Order your box today <i aria-hidden="true">&#8599;</i></a>
+</div>
+
+<main id="main">
+
+<section class="order" aria-labelledby="orderT">
+  <header class="order__head">
+    <h1 class="h1 order__t" id="orderT"><span class="ln"><span>Build your box.</span></span></h1>
+    <p class="order__lede hi">Pick your bakes and a day. WhatsApp opens with the whole order typed out.</p>
+  </header>
+  <form class="order__form" id="orderForm" novalidate>
+    <div class="order__main">
+      <fieldset class="fs">
+        <legend class="fs__t">Your bakes</legend>
+        <div class="pick pick--cookies" data-key="cookies">
+          <span class="pick__thumb"><img src="img/t-cookies.webp" alt="" width="64" height="64"></span>
+          <p class="pick__txt"><b>Choc chip cookies</b><span>R90 a dozen</span></p>
+          <div class="step" role="group" aria-label="Choc chip cookies">
+            <button class="step__b" type="button" data-d="-1" aria-label="One less dozen choc chip cookies">&minus;</button>
+            <output class="step__n" aria-live="polite">0</output>
+            <button class="step__b" type="button" data-d="1" aria-label="One more dozen choc chip cookies">+</button>
+          </div>
+        </div>
+        <div class="pick pick--bread" data-key="bread">
+          <span class="pick__thumb"><img src="img/t-bread.webp" alt="" width="64" height="64"></span>
+          <p class="pick__txt"><b>Banana bread</b><span>R85 a loaf</span></p>
+          <div class="step" role="group" aria-label="Banana bread">
+            <button class="step__b" type="button" data-d="-1" aria-label="One less banana bread loaf">&minus;</button>
+            <output class="step__n" aria-live="polite">0</output>
+            <button class="step__b" type="button" data-d="1" aria-label="One more banana bread loaf">+</button>
+          </div>
+        </div>
+        <div class="pick pick--brownies" data-key="brownies">
+          <span class="pick__thumb"><img src="img/t-brownies.webp" alt="" width="64" height="64"></span>
+          <p class="pick__txt"><b>Fudgy brownies</b><span>R95 a box of 6</span></p>
+          <div class="step" role="group" aria-label="Fudgy brownies">
+            <button class="step__b" type="button" data-d="-1" aria-label="One less box of 6 brownies">&minus;</button>
+            <output class="step__n" aria-live="polite">0</output>
+            <button class="step__b" type="button" data-d="1" aria-label="One more box of 6 brownies">+</button>
+          </div>
+        </div>
+        <div class="pick pick--donuts" data-key="donuts">
+          <span class="pick__thumb"><img src="img/t-donuts.webp" alt="" width="64" height="64"></span>
+          <p class="pick__txt"><b>Glazed donuts</b><span>R110 a box of 6</span></p>
+          <div class="step" role="group" aria-label="Glazed donuts">
+            <button class="step__b" type="button" data-d="-1" aria-label="One less box of 6 glazed donuts">&minus;</button>
+            <output class="step__n" aria-live="polite">0</output>
+            <button class="step__b" type="button" data-d="1" aria-label="One more box of 6 glazed donuts">+</button>
+          </div>
+        </div>
+        <p class="err" id="err-items" hidden></p>
+      </fieldset>
+
+      <fieldset class="fs">
+        <legend class="fs__t">Collection day</legend>
+        <div class="days">
+          <label class="day"><input type="radio" name="day" value="Tuesday"><span>Tue</span></label>
+          <label class="day"><input type="radio" name="day" value="Wednesday"><span>Wed</span></label>
+          <label class="day"><input type="radio" name="day" value="Thursday"><span>Thu</span></label>
+          <label class="day"><input type="radio" name="day" value="Friday"><span>Fri</span></label>
+          <label class="day"><input type="radio" name="day" value="Saturday"><span>Sat</span></label>
+        </div>
+        <p class="fs__help">Tuesday to Saturday, 7am to 2pm. Order by 8pm for the next day.</p>
+        <p class="err" id="err-day" hidden></p>
+      </fieldset>
+
+      <div class="fs">
+        <label class="fs__t" for="name">Your name</label>
+        <input class="field" id="name" name="name" type="text" autocomplete="given-name" required aria-describedby="err-name">
+        <p class="err" id="err-name" hidden></p>
+        <label class="fs__t fs__t--sm" for="note">Anything we should know? <span>(optional)</span></label>
+        <textarea class="field" id="note" name="note" rows="2" maxlength="200"></textarea>
+      </div>
+    </div>
+
+    <aside class="slip" aria-labelledby="slipT">
+      <div class="crate" aria-hidden="true">
+        <span class="crate__lid"></span>
+        <div class="crate__in" id="crateIn"></div>
+        <div class="crate__front"><span class="crate__label">Koekie <i>*</i> Club</span></div>
+      </div>
+      <h2 class="slip__t" id="slipT">Your box</h2>
+      <p class="slip__empty" id="slipEmpty">Empty for now. Add a bake to start.</p>
+      <ul class="slip__lines" id="slipLines"></ul>
+      <p class="slip__total"><span>Total</span><i></i><b id="slipTotal">R0</b></p>
+      <p class="slip__day" id="slipDay">Collect: pick a day</p>
+      <p class="slip__gift">First box? We add a free cookie.</p>
+      <button class="btn slip__send" type="submit">Send my order on WhatsApp <i aria-hidden="true">&#8599;</i></button>
+      <p class="sr" id="slipSay" aria-live="polite"></p>
+    </aside>
+  </form>
+
+  <div class="bar" id="bar" hidden>
+    <p class="bar__sum"><span id="barCount">0 items</span><b id="barTotal">R0</b></p>
+    <a class="btn" href="#slipT">See my box</a>
+  </div>
+
+  <div class="nojs">
+    <p>Tap a bake and WhatsApp opens with it typed in:</p>
+    <ul>
+    <li><a href="https://wa.me/27XXXXXXXXX?text=Hi%20Koekie%20Club%2C%20I%27d%20like%20to%20order%20a%20dozen%20choc%20chip%20cookies" target="_blank" rel="noopener">Choc chip cookies, R90 a dozen</a></li>
+    <li><a href="https://wa.me/27XXXXXXXXX?text=Hi%20Koekie%20Club%2C%20I%27d%20like%20to%20order%20a%20banana%20bread%20loaf" target="_blank" rel="noopener">Banana bread, R85 a loaf</a></li>
+    <li><a href="https://wa.me/27XXXXXXXXX?text=Hi%20Koekie%20Club%2C%20I%27d%20like%20to%20order%20a%20box%20of%206%20brownies" target="_blank" rel="noopener">Fudgy brownies, R95 a box of 6</a></li>
+    <li><a href="https://wa.me/27XXXXXXXXX?text=Hi%20Koekie%20Club%2C%20I%27d%20like%20to%20order%20a%20box%20of%206%20glazed%20donuts" target="_blank" rel="noopener">Glazed donuts, R110 a box of 6</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="checker" aria-hidden="true"></div>
+  <div class="foot__in">
+    <p class="foot__logo">Koekie <span>*</span> Club</p>
+    <ul class="foot__nav">
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="order.html">Order</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="visit.html">Find us</a></li>
+    </ul>
+    <p>14 Lombard Street, Potchefstroom &middot; Tue to Sat, 7am to 2pm &middot; Order on WhatsApp by 8pm for next-day collection</p>
+    <p class="foot__small">A concept by TLHOGI, not a real bakery. Photos from Pexels and Pinterest.</p>
+  </div>
+  <p class="foot__big" aria-hidden="true">Koekie Club</p>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="js/main.js?v=6"></script>
+<script type="module" src="js/order.js?v=3"></script>
+</body>
+</html>

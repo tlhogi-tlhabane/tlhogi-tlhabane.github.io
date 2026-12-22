@@ -8,6 +8,7 @@
   var EASE = "expo.out";
   function $(s, c) { return (c || document).querySelector(s); }
   function $$(s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); }
+
   var menuBtn = $(".nav__menu"), sheet = $("#sheet");
   function setSheet(open) {
     sheet.hidden = !open;
@@ -21,6 +22,7 @@
     sheet.addEventListener("click", function (e) { if (e.target.closest("a")) setSheet(false); });
     addEventListener("keydown", function (e) { if (e.key === "Escape" && !sheet.hidden) { setSheet(false); menuBtn.focus(); } });
   }
+
   var BAKES = {
     cookies:  { word: "Cookies",      unit: "a dozen",  price: "R90",  say: "Choc chip cookies, R90 a dozen", ask: "a dozen choc chip cookies" },
     bread:    { word: "Banana", unit: "a loaf",   price: "R85",  say: "Banana bread, R85 a loaf",       ask: "a banana bread loaf" },
@@ -41,12 +43,14 @@
     out.classList.remove("is-on"); inn.classList.add("is-on");
     if (swap) swap(out, inn);
   }
-  chips.forEach(function (c) { c.addEventListener("click", function () { pick(c.dataset.pick); }); });
+  if (hero) chips.forEach(function (c) { c.addEventListener("click", function () { pick(c.dataset.pick); }); });
+
   if (REDUCE || !hasGSAP) {
     $$(".rv, .hi").forEach(function (el) { el.style.opacity = 1; });
     return;
   }
   gsap.registerPlugin(ScrollTrigger);
+
   var lenis = null;
   if (typeof Lenis !== "undefined") {
     lenis = new Lenis({ duration: 1.05, smoothWheel: true, wheelMultiplier: 0.9, touchMultiplier: 1.6 });
@@ -63,6 +67,7 @@
       });
     });
   }
+
   function splitLines(el) {
     if (!el.dataset.src) el.dataset.src = el.innerHTML;
     el.innerHTML = el.dataset.src;
@@ -111,11 +116,13 @@
       ScrollTrigger.refresh();
     }, 250);
   });
+
   $$(".rv").forEach(function (el) {
     gsap.set(el, { opacity: 0, y: 22 });
     ScrollTrigger.create({ trigger: el, start: "top 92%", once: true,
       onEnter: function () { gsap.to(el, { opacity: 1, y: 0, duration: .9, ease: EASE }); } });
   });
+
   var top = $(".top"), lastY = 0;
   ScrollTrigger.create({ start: 0, end: "max", onUpdate: function (self) {
     var y = self.scroll();
@@ -123,17 +130,22 @@
     else if (y < lastY - 6) top.classList.remove("hide");
     lastY = y;
   } });
-  var lines = $$(".h1 .ln > span"), bakes = $$(".bake"), pops = $$(".flower, .burst, .spark");
+
+  var lines = $$(".h1 .ln > span"), his = $$(".hi"), bakes = $$(".bake, .ph__art img"),
+      pops = $$(".flower, .burst, .spark"), lead = $(".bake.is-on") || $(".ph__art img");
   gsap.set(lines, { yPercent: 115 });
-  gsap.set(".hi", { opacity: 0, y: 18 });
-  gsap.set(bakes, { opacity: 0 });
-  gsap.set(pops, { scale: 0 });
-  gsap.timeline({ delay: .15 })
-    .to(lines, { yPercent: 0, duration: 1.15, ease: EASE, stagger: .09 }, 0)
-    .to(".hi", { opacity: 1, y: 0, duration: .9, ease: EASE, stagger: .06 }, .35)
-    .fromTo(".bake.is-on", { opacity: 0, scale: .6, rotation: -40 }, { opacity: 1, scale: 1, rotation: 0, duration: 1.4, ease: EASE }, .25)
-    .to(pops, { scale: 1, duration: .8, ease: "back.out(2)", stagger: .08 }, .9)
-    .add(heroLean, 1.2);
+  if (his.length) gsap.set(his, { opacity: 0, y: 18 });
+  if (bakes.length) gsap.set(bakes, { opacity: 0 });
+  if (pops.length) gsap.set(pops, { scale: 0 });
+
+  var intro = gsap.timeline({ delay: .15 }).to(lines, { yPercent: 0, duration: 1.15, ease: EASE, stagger: .09 }, 0);
+  if (his.length) intro.to(his, { opacity: 1, y: 0, duration: .9, ease: EASE, stagger: .06 }, .35);
+  if (lead) intro.fromTo(lead, { opacity: 0, scale: .6, rotation: -40 }, { opacity: 1, scale: 1, rotation: 0, duration: 1.4, ease: EASE }, .25);
+  if (pops.length) intro.to(pops, { scale: 1, duration: .8, ease: "back.out(2)", stagger: .08 }, .9);
+  if (hero) intro.add(heroLean, 1.2);
+  else if (lead) gsap.to(".ph__art", { yPercent: -10, ease: "none",
+    scrollTrigger: { trigger: ".ph", start: "top top", end: "bottom top", scrub: .6 } });
+
   swap = function (out, inn) {
     gsap.killTweensOf([out, inn]);
     gsap.to(out, { opacity: 0, scale: .75, rotation: 25, duration: .35, ease: "power2.in" });
@@ -141,6 +153,7 @@
     gsap.fromTo(".flower", { scale: .55 }, { scale: 1, duration: .9, ease: "elastic.out(1,.45)" });
     gsap.fromTo(".echo span", { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .7, ease: EASE, stagger: .05 });
   };
+
   function heroLean() {
     gsap.to(".stage", { yPercent: -8, ease: "none",
       scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: .6 } });
@@ -152,10 +165,15 @@
       bx(nx * 22); by(ny * 16);
     });
   }
+
+  if ($(".box")) {
   gsap.fromTo(".box__img", { scale: .9, rotate: -4 }, { scale: 1, rotate: 0, ease: "none",
     scrollTrigger: { trigger: ".box", start: "top bottom", end: "center center", scrub: .6 } });
   gsap.from([".stamp--hat", ".stamp--donut"], { scale: 0, rotate: -90, duration: 1, ease: "back.out(1.6)", stagger: .15,
     scrollTrigger: { trigger: ".box__art", start: "top 70%", once: true } });
+  }
+
+  if ($(".card")) {
   gsap.fromTo(".board", { yPercent: 18 }, { yPercent: 0, ease: "none",
     scrollTrigger: { trigger: ".card", start: "top bottom", end: "center center", scrub: .6 } });
   gsap.fromTo(".board__cake", { rotate: -25 }, { rotate: 0, ease: "none",
@@ -164,6 +182,8 @@
     scrollTrigger: { trigger: ".card", start: "top bottom", end: "center center", scrub: .6 } });
   gsap.from([".stamp--love", ".stamp--smile"], { scale: 0, duration: 1, ease: "back.out(1.7)", stagger: .2,
     scrollTrigger: { trigger: ".card", start: "top 60%", once: true } });
+  }
+
   if (FINE) $$(".btn").forEach(function (el) {
     el.addEventListener("pointermove", function (e) {
       var r = el.getBoundingClientRect();
