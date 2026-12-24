@@ -1,6 +1,4 @@
-/* Yard-check form rules. Pure: no DOM, no network, no side effects, so it
-   can be tested with `node --test js/` and reused anywhere. Adapted from
-   templates/marula-stone/js/quote.mjs. */
+
 
 export const SUBURBS = [
   'Faerie Glen', 'Moreleta Park', 'Garsfontein', 'Lynnwood',
@@ -13,8 +11,6 @@ export const SIZES = {
   large: 'Larger (over 800 m²)'
 };
 
-/* South African numbers, however people actually type them:
-   spaces, dashes, brackets, +27 or a leading 0. */
 export function normalisePhone(raw) {
   let n = String(raw || '').replace(/[\s().-]/g, '');
   if (n.startsWith('+27')) n = '0' + n.slice(3);
@@ -41,11 +37,10 @@ export function validateQuote(fields) {
   return { ok: Object.keys(errors).length === 0, errors };
 }
 
-/* The message the customer sees in WhatsApp before they press send. */
 export function buildMessage(f) {
   const where = f.suburb === 'other' ? 'a suburb near Pretoria East' : f.suburb;
   return [
-    `Hi Kikuyu, I'd like a free yard check.`,
+    `Hi Greenhour, I'd like a free yard check.`,
     `Name: ${String(f.name).trim()}`,
     `Suburb: ${where}`,
     `Yard: ${SIZES[f.size]}`,

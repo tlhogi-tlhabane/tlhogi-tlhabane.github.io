@@ -1,6 +1,4 @@
-/* Callback form rules. Pure: no DOM, no network, no side effects, so it can
-   be tested with `node --test js/quote.test.mjs` and reused anywhere.
-   Same shape as templates/kikuyu/js/quote.mjs. */
+
 
 export const AREAS = [
   'Benoni', 'Boksburg', 'Kempton Park', 'Brakpan',
@@ -15,7 +13,6 @@ export const PROBLEMS = {
   other: 'Something else'
 };
 
-/* South African numbers, however people actually type them. */
 export function normalisePhone(raw) {
   let n = String(raw || '').replace(/[\s().-]/g, '');
   if (n.startsWith('+27')) n = '0' + n.slice(3);
@@ -35,7 +32,6 @@ export function validateCallback(fields) {
 
   if (!PROBLEMS[f.problem]) errors.problem = 'Please pick what is closest.';
 
-  /* Landlines are fine here: a callback can go to the office number. */
   if (!/^0[1-8]\d{8}$/.test(normalisePhone(f.phone))) {
     errors.phone = 'That does not look like a South African number. Try 082 123 4567.';
   }

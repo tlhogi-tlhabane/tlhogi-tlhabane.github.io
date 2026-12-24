@@ -6,10 +6,12 @@
   var WA = document.body.getAttribute("data-wa");
   var REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var HAS_GSAP = typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined";
+
   $$("[data-wa-msg]").forEach(function (a) {
     a.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(a.getAttribute("data-wa-msg"));
     a.target = "_blank"; a.rel = "noopener";
   });
+
   var burger = $("#burger"), sheet = $("#sheet");
   function setMenu(open) {
     burger.setAttribute("aria-expanded", String(open));
@@ -25,6 +27,7 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && sheet.classList.contains("open")) { setMenu(false); burger.focus(); }
   });
+
   var tabs = $$(".season-tabs [role=tab]"), slides = $$(".season-slide"), sImg = $("#seasonImg"), panel = $("#season-panel");
   function season(i, focus) {
     tabs.forEach(function (t, k) {
@@ -50,6 +53,7 @@
       e.preventDefault(); season((n + tabs.length) % tabs.length, true);
     });
   });
+
   var bar = $("#stickyWa");
   if (bar && "IntersectionObserver" in window) {
     var heroOut = false, quoteIn = false;
@@ -66,8 +70,10 @@
     }, { rootMargin: "0px 0px -20% 0px" });
     io2.observe($("#quote")); io2.observe($(".foot"));
   }
+
   var nav = $("#nav");
   function navTick(y) { nav.classList.toggle("solid", y > 60); }
+
   if (REDUCED || !HAS_GSAP) {
     document.documentElement.classList.remove("js");
     addEventListener("scroll", function () { navTick(scrollY); }, { passive: true });
@@ -93,6 +99,7 @@
   } else {
     ST.create({ start: 0, end: "max", onUpdate: function (s) { navTick(s.scroll()); } });
   }
+
   function splitWords(el) {
     var out = document.createDocumentFragment();
     Array.prototype.slice.call(el.childNodes).forEach(function (n) {
@@ -116,11 +123,13 @@
   });
 
   var E = "expo.out";
+
   gsap.timeline({ delay: .1 })
     .fromTo(".hero-img", { scale: 1.14 }, { scale: 1, duration: 2.2, ease: "power3.out" })
     .from(".hero-tag", { opacity: 0, y: 12, duration: .8, ease: E }, .35)
     .from(".hero .w", { yPercent: 110, duration: 1.1, ease: E, stagger: .06 }, .45)
     .to(".hero [data-rv]", { opacity: 1, y: 0, duration: .9, ease: E, stagger: .1 }, "-=.75");
+
   gsap.to(".hero-img", { yPercent: 12, ease: "none",
     scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
 
@@ -133,11 +142,13 @@
     if (el.closest(".hero")) return;
     gsap.to(el, { opacity: 1, y: 0, duration: .9, ease: E, scrollTrigger: { trigger: el, start: "top 90%", once: true } });
   });
+
   ST.batch("[data-card]", { start: "top 88%", once: true, onEnter: function (els) {
     gsap.to(els, { clipPath: "inset(0% 0 0 0 round 28px)", opacity: 1, duration: 1.2, ease: E, stagger: .12 });
     gsap.from(els.map(function (c) { return c.querySelector("img"); }).filter(Boolean),
       { scale: 1.15, duration: 1.6, ease: E, stagger: .12 });
   } });
+
   var prices = { small: 650, standard: 1150 }, shown = 1150;
   $$('.picker input[name=yard]').forEach(function (r) {
     r.addEventListener("change", function () {

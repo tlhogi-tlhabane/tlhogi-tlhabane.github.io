@@ -30,7 +30,7 @@ These are concept builds made to show how the work runs. They are not client sit
 
 - [Smoke Cafe](https://tlhogi-tlhabane.github.io/work/smoke-cafe/): a one-page site for a Ga-Rankuwa chesa nyama, with the full menu board with prices, directions to Meatgood Square, and orders straight to WhatsApp.
 - [Koekie Club](https://tlhogi-tlhabane.github.io/work/soetkoek/): a bakery site for Potchefstroom. Pick a bake and the hero repaints to match, then order a treat box on WhatsApp, every price listed.
-- [Kikuyu Lawn Co.](https://tlhogi-tlhabane.github.io/work/kikuyu-lawn/): a lawn care site for Pretoria East, with monthly plans priced by yard size, a season-by-season guide to the lawn, and a free yard check in one message.
+- [Greenhour](https://tlhogi-tlhabane.github.io/work/greenhour/): a lawn care site for Pretoria East, with monthly plans priced by yard size, a season-by-season guide to the lawn, and a free yard check in one message.
 
 ## Optional
 

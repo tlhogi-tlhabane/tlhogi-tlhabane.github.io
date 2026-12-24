@@ -19,10 +19,10 @@
     fadeIn: 0.15, fadeFrom: 0.70, fieldFade: 2200
   };
 
-  var SRC = ['hs-smoke-cafe.webp?v=2', 'hf-koekie-box.webp', 'hf-kikuyu-plans.webp',
-    'hf-smoke-menu.webp', 'hs-soetkoek.webp?v=2', 'hf-kikuyu-services.webp',
-    'hf-smoke-flavour.webp', 'hf-koekie-donut.webp', 'hs-kikuyu.webp?v=2',
-    'hf-smoke-find.webp', 'hf-kikuyu-quote.webp'];
+  var SRC = ['hs-smoke-cafe.webp?v=2', 'hf-koekie-box.webp', 'hf-greenhour-plans.webp?v=2',
+    'hf-smoke-menu.webp', 'hs-soetkoek.webp?v=2', 'hf-greenhour-services.webp?v=2',
+    'hf-smoke-flavour.webp', 'hf-koekie-donut.webp', 'hs-greenhour.webp?v=3',
+    'hf-smoke-find.webp', 'hf-greenhour-quote.webp?v=2'];
 
   var images = [];
   function loadImages() {
